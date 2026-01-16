@@ -25,7 +25,13 @@ DATA_DIR = os.path.join(app.root_path, 'static', 'data')
 
 @app.route('/')
 def index():
-    """Serve the main page and provide a list of available datasets."""
+    """Serve the main page."""
+    return render_template('index.html')
+
+
+@app.route('/datasets')
+def datasets():
+    """Return a JSON list of available datasets."""
     # Discover all CSV files in the data directory so the front end can
     # populate its selection list. Only files ending in .csv are included.
     try:
@@ -35,7 +41,7 @@ def index():
         ])
     except FileNotFoundError:
         datasets = []
-    return render_template('index.html', datasets=datasets)
+    return jsonify(datasets)
 
 
 @app.route('/data/<path:filename>')
