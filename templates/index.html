@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Ender Dragon Perch 3D Visualization</title>
+    <!-- Load Plotly from CDN for interactive 3D plotting -->
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+    <style>
+        /* Basic styling for layout and dark theme */
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #111;
+            color: #eee;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+        header {
+            padding: 10px 16px;
+            background: #181818;
+            border-bottom: 1px solid #333;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+        #plot {
+            flex: 1;
+        }
+        select {
+            background: #222;
+            color: #eee;
+            border: 1px solid #555;
+            border-radius: 4px;
+            padding: 4px;
+        }
+        button {
+            background: #333;
+            color: #eee;
+            border: 1px solid #555;
+            border-radius: 4px;
+            padding: 6px 10px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #444;
+        }
+        .hint {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            margin-left: 8px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <label>
+            <strong>Datasets:</strong>
+            <!-- The dataset list will be populated dynamically via JavaScript -->
+            <select id="datasetSelect" multiple size="5"></select>
+        </label>
+        <button id="plotBtn">Plot Selected</button>
+        <button id="clearBtn">Clear Plot</button>
+        <button id="removeBtn">Remove Selected</button>
+        <span class="hint">
+            Select one or more datasets and click “Plot Selected”. Use Ctrl/Cmd to select multiple.
+        </span>
+
+        <!-- Inputs for specifying the centre of the sphere. Enter dataset coordinates for X, Y, Z. -->
+        <label>
+            <strong>Sphere centre:</strong>
+            X <input id="sphereX" type="number" value="0" step="0.1" style="width:5em;">
+            Y <input id="sphereY" type="number" value="0" step="0.1" style="width:5em;">
+            Z <input id="sphereZ" type="number" value="0" step="0.1" style="width:5em;">
+        </label>
+        <button id="sphereBtn">Update Sphere</button>
+    </header>
+    <!-- Container for Plotly plot -->
+    <div id="plot"></div>
+
+    <!-- Load our custom JavaScript after the HTML so it has access to DOM elements -->
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
